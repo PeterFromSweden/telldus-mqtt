@@ -69,7 +69,7 @@ function set_switch(id, on) {
 	if (rc == 0)
 		return { ok: true };
 	if (rc < 0)
-		return { ok: false, error: 'tdtool did not finish in 3 s' };
+		return { ok: false, error: 'tdtool did not finish in ' + (TDTOOL_TIMEOUT_MS / 1000) + ' s' };
 	return { ok: false, error: TDTOOL_ERRORS['' + rc] || ('tdtool failed (exit code ' + rc + ')') };
 }
 
